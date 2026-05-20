@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Continuous - Интерактивный урок</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B83FF;
+            --secondary: #FF6B6B;
+            --accent: #4ECDC4;
+            --accent2: #FFE66D;
+            --success: #51CF66;
+            --warning: #FFD43B;
+            --error: #FF6B6B;
+            --bg: #F8F9FF;
+            --card: #FFFFFF;
+            --text: #2D3436;
+            --text-light: #636E72;
+            --shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
+            --shadow-lg: 0 8px 40px rgba(108, 99, 255, 0.2);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #6C63FF 0%, #8B83FF 50%, #A78BFA 100%);
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: heroFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        .hero .emoji-decor {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .progress-bar-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            height: 14px;
+            margin-top: 25px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            margin-top: 8px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-number.blue { background: linear-gradient(135deg, #6C63FF, #8B83FF); }
+        .section-number.pink { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); }
+        .section-number.green { background: linear-gradient(135deg, #4ECDC4, #6EE7DE); }
+        .section-number.yellow { background: linear-gradient(135deg, #FFD43B, #FFE66D); color: #333; }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .section-body {
+            padding-left: 66px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #FFF5F5, #FFF0F0);
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .intro-card p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .intro-card .example {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .intro-card .example .speech {
+            background: var(--primary);
+            color: white;
+            border-radius: 18px 18px 18px 0;
+            padding: 18px 22px;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.15rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .intro-card .example .speech::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid var(--primary);
+            border-bottom: 10px solid transparent;
+        }
+
+        .intro-card .example .image-container {
+            margin-top: 20px;
+            border-radius: 14px;
+            overflow: hidden;
+            max-width: 400px;
+        }
+
+        .intro-card .example .image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #F0EDFF, #E8E4FF);
+            border-radius: var(--radius-sm);
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border: 3px dashed var(--primary-light);
+        }
+
+        .formula-box .formula {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .formula-box .formula span {
+            display: inline-block;
+            background: white;
+            border-radius: 14px;
+            padding: 12px 24px;
+            box-shadow: 0 3px 12px rgba(108,99,255,0.18);
+        }
+
+        .formula-box .formula .plus {
+            background: none;
+            box-shadow: none;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .form-card {
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card.positive {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-left: 5px solid var(--success);
+        }
+
+        .form-card.negative {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-left: 5px solid var(--warning);
+        }
+
+        .form-card.question {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            border-left: 5px solid #42A5F5;
+        }
+
+        .form-card h4 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-card .form-item {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text);
+        }
+
+        .form-card .form-item strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .use-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .use-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .use-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .use-card:nth-child(2) { border-top-color: var(--accent); }
+        .use-card:nth-child(3) { border-top-color: var(--secondary); }
+        .use-card:nth-child(4) { border-top-color: var(--warning); }
+
+        .use-card h4 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .use-card:nth-child(2) h4 { color: var(--accent); }
+        .use-card:nth-child(3) h4 { color: var(--secondary); }
+        .use-card:nth-child(4) h4 { color: #F59E0B; }
+
+        .use-card p {
+            font-size: 1.05rem;
+        }
+
+        .use-card .example-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 12px;
+            padding: 14px;
+            background: var(--bg);
+            border-radius: 10px;
+            font-size: 1.05rem;
+        }
+
+        .image-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .image-card {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background: white;
+        }
+
+        .image-card:hover {
+            transform: scale(1.04);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-card .card-label {
+            padding: 12px 16px;
+            background: white;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .image-card .card-number {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-row input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 20px;
+            border: 3px solid #E2E8F0;
+            border-radius: var(--radius-sm);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-row input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108,99,255,0.18);
+        }
+
+        .input-row input[type="text"].correct {
+            border-color: var(--success);
+            background: #F0FFF4;
+        }
+
+        .input-row input[type="text"].incorrect {
+            border-color: var(--error);
+            background: #FFF5F5;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 5px 18px rgba(108,99,255,0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 7px 24px rgba(108,99,255,0.45);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #69DB7C);
+            color: white;
+            box-shadow: 0 5px 18px rgba(81,207,102,0.35);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #FFE66D);
+            color: #333;
+            box-shadow: 0 5px 18px rgba(255,212,59,0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            background: #F0FFF4;
+            color: #276749;
+            border: 2px solid #C6F6D5;
+        }
+
+        .feedback.incorrect {
+            background: #FFF5F5;
+            color: #C53030;
+            border: 2px solid #FED7D7;
+        }
+
+        .conversation-block {
+            background: #F7FAFC;
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .conversation-line {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .conversation-line .speaker {
+            font-weight: 900;
+            color: var(--primary);
+            min-width: 100px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .conversation-line .text {
+            flex: 1;
+            min-width: 250px;
+            font-size: 1.05rem;
+            line-height: 2.2;
+        }
+
+        .conversation-line .text input[type="text"] {
+            padding: 10px 16px;
+            border: 3px solid #E2E8F0;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            width: 100%;
+            max-width: 380px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .conversation-line .text input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108,99,255,0.18);
+        }
+
+        .conversation-line .text input[type="text"].correct {
+            border-color: var(--success);
+            background: #F0FFF4;
+        }
+
+        .conversation-line .text input[type="text"].incorrect {
+            border-color: var(--error);
+            background: #FFF5F5;
+        }
+
+        .situation-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--accent);
+        }
+
+        .situation-card .situation-num {
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .situation-card .situation-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .situation-card .situation-example {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .situation-card textarea {
+            width: 100%;
+            padding: 14px;
+            border: 3px solid #E2E8F0;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            resize: vertical;
+            min-height: 70px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .situation-card textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108,99,255,0.18);
+        }
+
+        .situation-card .sample-answer {
+            background: #E8F5E9;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-size: 1.05rem;
+            color: #276749;
+            display: none;
+            font-weight: 600;
+        }
+
+        .situation-card .sample-answer.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #F0EDFF, #E8E4FF);
+            border-radius: var(--radius);
+            margin-top: 25px;
+        }
+
+        .score-display .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 25px rgba(108,99,255,0.35);
+        }
+
+        .score-display .score-circle .score-text {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        .score-display .score-label {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .score-display .score-message {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .mini-quiz {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .quiz-question {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .quiz-question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .quiz-question .q-text {
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--text);
+            font-size: 1.15rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 18px;
+            border: 3px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #F0EDFF;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #F0EDFF;
+        }
+
+        .quiz-option.correct-answer {
+            border-color: var(--success);
+            background: #F0FFF4;
+        }
+
+        .quiz-option.wrong-answer {
+            border-color: var(--error);
+            background: #FFF5F5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .completion-badge {
+            text-align: center;
+            padding: 50px 20px;
+            display: none;
+        }
+
+        .completion-badge.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .completion-badge img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 25px;
+        }
+
+        .completion-badge h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .completion-badge p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-shapes span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: floatUp 20s infinite linear;
+        }
+
+        .floating-shapes span:nth-child(1) { left: 10%; width: 30px; height: 30px; animation-delay: 0s; }
+        .floating-shapes span:nth-child(2) { left: 30%; width: 20px; height: 20px; animation-delay: 2s; }
+        .floating-shapes span:nth-child(3) { left: 50%; width: 40px; height: 40px; animation-delay: 4s; }
+        .floating-shapes span:nth-child(4) { left: 70%; width: 25px; height: 25px; animation-delay: 6s; }
+        .floating-shapes span:nth-child(5) { left: 90%; width: 35px; height: 35px; animation-delay: 8s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .example-sentence {
+            display: inline-block;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 10px;
+            padding: 8px 16px;
+            margin: 6px 4px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .example-sentence.blue {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+        }
+
+        .example-sentence.pink {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+        }
+
+        .infographic {
+            background: linear-gradient(135deg, #FFF5F5, #FFF0F0);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .infographic img {
+            max-width: 100%;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .infographic .infographic-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .infographic .infographic-desc {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .spelling-tip {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #F59E0B;
+        }
+
+        .spelling-tip h4 {
+            font-weight: 900;
+            color: #92400E;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .spelling-tip ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .spelling-tip li {
+            padding: 6px 0;
+            font-size: 1.05rem;
+            color: #78350F;
+        }
+
+        .spelling-tip li::before {
+            content: '- ';
+            font-weight: 800;
+            color: #F59E0B;
+        }
+
+        .accordion-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            color: var(--text-light);
+            margin-left: auto;
+        }
+
+        .accordion-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .accordion-content.open {
+            max-height: 5000px;
+        }
+
+        .highlight-word {
+            background: linear-gradient(135deg, #FFE66D, #FFD43B);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+
+        .confetti.show {
+            display: block;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall 3s ease-in forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .note-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #FFF3E0;
+            border-radius: 14px;
+            border-left: 5px solid #FF9800;
+        }
+
+        .note-box p:first-child {
+            font-weight: 800;
+            color: #E65100;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .note-box p:last-child {
+            font-size: 1.05rem;
+            color: #BF360C;
+        }
+
+        @media (max-width: 650px) {
+            body { font-size: 16px; }
+            .hero { padding: 35px 15px; }
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .section { padding: 25px; }
+            .section-body { padding-left: 0; margin-top: 20px; }
+            .section-title { font-size: 1.3rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .image-cards { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+            .image-card img { height: 180px; }
+            .input-row { flex-direction: column; }
+            .input-row input[type="text"] { width: 100%; }
+            .nav-buttons { flex-direction: column; }
+            .nav-buttons .btn { width: 100%; justify-content: center; }
+            .formula-box .formula { font-size: 1.6rem; }
+            .formula-box .formula span { padding: 8px 14px; }
+            .conversation-line .text input[type="text"] { max-width: 100%; }
+            .score-display { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="floating-shapes">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+        <span class="emoji-decor">&#128218;</span>
+        <h1>Present Continuous</h1>
+        <p class="subtitle">Настоящее продолженное время -- интерактивный урок</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">Прогресс: 0%</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Section 1: Introduction -->
+    <div class="section" id="section1">
+        <div class="section-header">
+            <div class="section-number blue">1</div>
+            <div class="section-title">Introduction</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <div class="intro-card">
+                    <p><strong>Present Continuous</strong> means that we are in the middle of an action -- the action is happening right now.</p>
+                    <div class="example">
+                        <div class="speech">
+                            "Mark? I'm at the station. I'm waiting for the train. Oh, I can hear it. It's coming now."
+                        </div>
+                        <p style="margin-top:12px; font-size:1rem; color: var(--text-light);">
+                            Sarah's train is late, so she is phoning Mark.
+                        </p>
+                        <div class="image-container">
+                            <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1ebae5766-2f42-451b-88f7-6348fa1d7a83.png" alt="Train station">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infographic">
+                    <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1b34b4209-ecca-467c-b544-5c87aa26369e.png" alt="Present Continuous usage">
+                    <div class="infographic-title">When do we use Present Continuous?</div>
+                    <div class="infographic-desc">Study the four main cases of usage</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Form -->
+    <div class="section" id="section2">
+        <div class="section-header">
+            <div class="section-number pink">2</div>
+            <div class="section-title">Form</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom:20px; font-size:1.1rem; color: var(--text-light);">
+                    The Present Continuous is formed with the verb <span class="highlight">be</span> + the <span class="highlight">-ing</span> form of the verb.
+                </p>
+
+                <div class="formula-box">
+                    <div class="formula">
+                        <span>be</span> <span class="plus">+</span> <span>verb-ing</span>
+                    </div>
+                </div>
+
+                <div class="infographic">
+                    <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/175400b32-3475-4e3b-bff1-e8a91bf17b86.png" alt="Form types">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-card positive">
+                        <h4>Positive form</h4>
+                        <div class="form-item">
+                            <strong>I am looking</strong> or <strong>I'm looking</strong><br>
+                            <strong>You/we/they are looking</strong><br>
+                            <strong>He/she/it is looking</strong> or <strong>He/she/it's looking</strong>
+                        </div>
+                    </div>
+                    <div class="form-card negative">
+                        <h4>Negative form</h4>
+                        <div class="form-item">
+                            <strong>I'm not looking</strong><br>
+                            <strong>You/we/they aren't looking</strong><br>
+                            <strong>He/she/it isn't looking</strong>
+                        </div>
+                    </div>
+                    <div class="form-card question">
+                        <h4>Question form</h4>
+                        <div class="form-item">
+                            <strong>Am I looking?</strong><br>
+                            <strong>Are you/we/they looking?</strong><br>
+                            <strong>Is he/she/it looking?</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infographic">
+                    <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/158f91d2e-c80e-4ebe-94c8-51e36ab10ab9.png" alt="Grammar structure">
+                </div>
+
+                <div class="spelling-tip">
+                    <h4>Spelling rules for the -ing form:</h4>
+                    <ul>
+                        <li>Most verbs: just add <strong>-ing</strong> (play -- playing)</li>
+                        <li>Verbs ending in <strong>-e</strong>: drop the <strong>e</strong>, add <strong>-ing</strong> (come -- coming)</li>
+                        <li>Verbs with a short stressed syllable: double the final consonant (run -- running)</li>
+                        <li>Verbs ending in <strong>-ie</strong>: change to <strong>-y + ing</strong> (die -- dying)</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    <strong>Examples:</strong>
+                </p>
+                <div style="margin-top: 12px;">
+                    <span class="example-sentence">I'm getting the lunch ready.</span><br>
+                    <span class="example-sentence blue">The train is coming, look.</span><br>
+                    <span class="example-sentence pink">We're looking for a post office.</span><br>
+                    <span class="example-sentence">Rachel isn't wearing her new dress.</span><br>
+                    <span class="example-sentence blue">What are you doing?</span><br>
+                    <span class="example-sentence pink">Who is Vicky dancing with?</span>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(1)">&#8592; Назад</button>
+                    <button class="btn btn-primary" onclick="showSection(3)">Далее &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Use -->
+    <div class="section" id="section3">
+        <div class="section-header">
+            <div class="section-number green">3</div>
+            <div class="section-title">Use</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    We use Present Continuous in the following situations:
+                </p>
+
+                <div class="use-section">
+                    <div class="use-card">
+                        <h4>Action in progress</h4>
+                        <p>We use the Present Continuous to say that we are in the middle of an action.</p>
+                        <div class="example-text">
+                            <strong>I'm waiting for the train.</strong> (I'm at the station now.)<br>
+                            <strong>I'm getting the lunch ready.</strong> (I'm in the kitchen now.)
+                        </div>
+                    </div>
+
+                    <div class="use-card">
+                        <h4>Temporary situation</h4>
+                        <p>Present Continuous means that we are in the middle of a period of waiting. The wait is not yet over.</p>
+                        <div class="example-text">
+                            <strong>I'm waiting</strong> means that I am in the middle of a period of waiting. The wait is not yet over.
+                        </div>
+                    </div>
+
+                    <div class="use-card">
+                        <h4>Ongoing project (not right now)</h4>
+                        <p>We can also use the Present Continuous when we are in the middle of something but not actually doing it at the moment of speaking.</p>
+                        <div class="example-text">
+                            I must get back to the office. <strong>We're working on a new project.</strong><br>
+                            I'm quite busy these days. <strong>I'm doing a course at college.</strong>
+                        </div>
+                    </div>
+
+                    <div class="use-card">
+                        <h4>Changes over time</h4>
+                        <p>We can use the Present Continuous when things are changing over a long period.</p>
+                        <div class="example-text">
+                            The number of cars on the road <strong>is increasing.</strong><br>
+                            The earth <strong>is slowly getting warmer.</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    <p>Note:</p>
+                    <p>
+                        For the future meaning of the Present Continuous see Unit 26.1<br>
+                        <em>I'm playing badminton with Matthew tomorrow.</em>
+                    </p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(2)">&#8592; Назад</button>
+                    <button class="btn btn-primary" onclick="showSection(4)">Далее &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Practice A - Look at pictures -->
+    <div class="section" id="section4">
+        <div class="section-header">
+            <div class="section-number yellow">4</div>
+            <div class="section-title">Practice A: Look at the pictures</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    Look at the pictures and say what people are doing.<br>
+                    Use these verbs: <strong>carry, paint, play, ride, take</strong><br>
+                    Use these objects: <strong>a bicycle, a basketball, a parcel, a photo, a picture</strong>
+                </p>
+
+                <div class="image-cards">
+                    <div class="image-card">
+                        <div class="card-number">1</div>
+                        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/12eafa78f-c08e-426d-b087-c3023295b30a.png" alt="Riding a bicycle">
+                        <div class="card-label">a bicycle</div>
+                    </div>
+                    <div class="image-card">
+                        <div class="card-number">2</div>
+                        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1fb1ef3c9-b6c4-40c8-b35f-03fe09d99bf4.png" alt="Playing basketball">
+                        <div class="card-label">a basketball</div>
+                    </div>
+                    <div class="image-card">
+                        <div class="card-number">3</div>
+                        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/143ad1c04-c4a4-4d1b-843c-16037657eff8.png" alt="Taking a photo">
+                        <div class="card-label">a photo</div>
+                    </div>
+                    <div class="image-card">
+                        <div class="card-number">4</div>
+                        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/131a2df0e-1d2b-4b92-8501-f21d64c70232.png" alt="Painting a picture">
+                        <div class="card-label">a picture</div>
+                    </div>
+                    <div class="image-card">
+                        <div class="card-number">5</div>
+                        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1f693e8bd-632d-410c-a8f2-27f20abeca21.png" alt="Carrying a parcel">
+                        <div class="card-label">a parcel</div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Example:</label>
+                    <div style="padding: 14px; background: #F0EDFF; border-radius: 10px; font-weight: 700; font-size: 1.1rem;">
+                        He's riding a bicycle.
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>1</label>
+                    <div class="input-row">
+                        <input type="text" id="practiceA1" placeholder="They are..." data-answer="They are playing basketball.">
+                    </div>
+                    <div class="feedback" id="feedbackA1"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>2</label>
+                    <div class="input-row">
+                        <input type="text" id="practiceA2" placeholder="He is..." data-answer="He is taking a photo.">
+                    </div>
+                    <div class="feedback" id="feedbackA2"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>3</label>
+                    <div class="input-row">
+                        <input type="text" id="practiceA3" placeholder="He is..." data-answer="He is painting a picture.">
+                    </div>
+                    <div class="feedback" id="feedbackA3"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>4</label>
+                    <div class="input-row">
+                        <input type="text" id="practiceA4" placeholder="They are..." data-answer="They are carrying a parcel.">
+                    </div>
+                    <div class="feedback" id="feedbackA4"></div>
+                </div>
+
+                <button class="btn btn-primary" onclick="checkPracticeA()" style="margin-top: 10px;">
+                    Check answers
+                </button>
+                <button class="btn btn-outline" onclick="resetPracticeA()" style="margin-top: 10px;">
+                    Reset
+                </button>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(3)">&#8592; Назад</button>
+                    <button class="btn btn-primary" onclick="showSection(5)">Далее &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Practice B - Conversation -->
+    <div class="section" id="section5">
+        <div class="section-header">
+            <div class="section-number blue">5</div>
+            <div class="section-title">Practice B: Conversation</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    Rachel is in the computer room at college. Complete her conversation with Andrew. Put in a Present Continuous form of the verb.
+                </p>
+
+                <div class="infographic">
+                    <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1a4bfa1af-f7a2-46a5-a2aa-d6f0793bbf3b.png" alt="Rachel in computer room">
+                </div>
+
+                <div class="infographic">
+                    <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1fcc3989a-e330-485e-82c0-59760b585c0e.png" alt="Disco party">
+                </div>
+
+                <div class="conversation-block">
+                    <div class="conversation-line">
+                        <span class="speaker">Andrew:</span>
+                        <span class="text">What <input type="text" id="conv1" placeholder="(you / do)" style="width: 220px; display: inline; max-width: none;" data-answer="are you doing">?</span>
+                    </div>
+                    <div class="conversation-line">
+                        <span class="speaker">Rachel:</span>
+                        <span class="text"><input type="text" id="conv2" placeholder="(I / write)" style="width: 220px; display: inline; max-width: none;" data-answer="I'm writing"> a letter to a friend. He's a disc jockey. Vicky and I <input type="text" id="conv3" placeholder="(try)" style="width: 170px; display: inline; max-width: none;" data-answer="are trying"> to organize a disco.</span>
+                    </div>
+                    <div class="conversation-line">
+                        <span class="speaker">Andrew:</span>
+                        <span class="text">That sounds a lot of work. How <input type="text" id="conv4" placeholder="(you / find)" style="width: 220px; display: inline; max-width: none;" data-answer="are you finding"> time for your studies?</span>
+                    </div>
+                    <div class="conversation-line">
+                        <span class="speaker">Rachel:</span>
+                        <span class="text">Well, as I said, Vicky <input type="text" id="conv5" placeholder="(help)" style="width: 170px; display: inline; max-width: none;" data-answer="is helping"> me.<br>
+                        <input type="text" id="conv6" placeholder="(we / get)" style="width: 220px; display: inline; max-width: none;" data-answer="We're getting"> on all right.<br>
+                        <input type="text" id="conv7" placeholder="(we / not / spend)" style="width: 270px; display: inline; max-width: none;" data-answer="We're not spending"> too much time on it.<br>
+                        <input type="text" id="conv8" placeholder="(it / not / take)" style="width: 270px; display: inline; max-width: none;" data-answer="It's not taking"> me away from my studies, don't worry about that.<br>
+                        Oh, sorry, <input type="text" id="conv9" placeholder="(you / wait)" style="width: 220px; display: inline; max-width: none;" data-answer="are you waiting"> for this computer?</span>
+                    </div>
+                    <div class="conversation-line">
+                        <span class="speaker">Andrew:</span>
+                        <span class="text">Yes, but there's no hurry.</span>
+                    </div>
+                    <div class="conversation-line">
+                        <span class="speaker">Rachel:</span>
+                        <span class="text"><input type="text" id="conv10" placeholder="(I / correct)" style="width: 220px; display: inline; max-width: none;" data-answer="I'm correcting"> the last bit of the letter. I've nearly finished.</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="checkPracticeB()">
+                    Check answers
+                </button>
+                <button class="btn btn-outline" onclick="resetPracticeB()" style="margin-left: 8px;">
+                    Reset
+                </button>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(4)">&#8592; Назад</button>
+                    <button class="btn btn-primary" onclick="showSection(6)">Далее &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 6: Practice C - Situations -->
+    <div class="section" id="section6">
+        <div class="section-header">
+            <div class="section-number pink">6</div>
+            <div class="section-title">Practice C: Situations</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    What can you say in these situations? Add a sentence with the Present Continuous.
+                </p>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 0 (example)</div>
+                    <div class="situation-desc">A friend rings you up in the middle of Neighbours, your favourite soap opera. Is it important?</div>
+                    <div class="situation-example">I'm watching 'Neighbours'.</div>
+                </div>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 1</div>
+                    <div class="situation-desc">A friend is at your flat and suggests going out, but you can see rain outside.</div>
+                    <p style="font-size:1rem; color: var(--text-light); margin-bottom:10px;">I don't want to go out now. Look,</p>
+                    <textarea id="sit1" placeholder="Write a sentence in English..."></textarea>
+                    <button class="btn btn-warning" onclick="showSample('sit1')" style="margin-top:10px; font-size:1rem; padding:10px 18px;">
+                        Show example
+                    </button>
+                    <div class="sample-answer" id="sample1">
+                        <strong>it's raining outside.</strong><br>
+                        "I don't want to go out now. Look, it's raining outside."
+                    </div>
+                </div>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 2</div>
+                    <div class="situation-desc">A friend rings you up at work.</div>
+                    <p style="font-size:1rem; color: var(--text-light); margin-bottom:10px;">Sorry, I can't talk now.</p>
+                    <textarea id="sit2" placeholder="Write a sentence in English..."></textarea>
+                    <button class="btn btn-warning" onclick="showSample('sit2')" style="margin-top:10px; font-size:1rem; padding:10px 18px;">
+                        Show example
+                    </button>
+                    <div class="sample-answer" id="sample2">
+                        <strong>I'm working.</strong><br>
+                        "Sorry, I can't talk now. I'm working."
+                    </div>
+                </div>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 3</div>
+                    <div class="situation-desc">You want to get off the bus, but the man next to you is sitting on your coat.</div>
+                    <p style="font-size:1rem; color: var(--text-light); margin-bottom:10px;">Excuse me,</p>
+                    <textarea id="sit3" placeholder="Write a sentence in English..."></textarea>
+                    <button class="btn btn-warning" onclick="showSample('sit3')" style="margin-top:10px; font-size:1rem; padding:10px 18px;">
+                        Show example
+                    </button>
+                    <div class="sample-answer" id="sample3">
+                        <strong>you're sitting on my coat.</strong><br>
+                        "Excuse me, you're sitting on my coat."
+                    </div>
+                </div>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 4</div>
+                    <div class="situation-desc">A friend wants to talk to you, but you have just started to write an important letter.</div>
+                    <p style="font-size:1rem; color: var(--text-light); margin-bottom:10px;">Can I talk to you later?</p>
+                    <textarea id="sit4" placeholder="Write a sentence in English..."></textarea>
+                    <button class="btn btn-warning" onclick="showSample('sit4')" style="margin-top:10px; font-size:1rem; padding:10px 18px;">
+                        Show example
+                    </button>
+                    <div class="sample-answer" id="sample4">
+                        <strong>I'm writing an important letter.</strong><br>
+                        "Can I talk to you later? I'm writing an important letter."
+                    </div>
+                </div>
+
+                <div class="situation-card">
+                    <div class="situation-num">Situation 5</div>
+                    <div class="situation-desc">You have been ill, but you're better now than you were.</div>
+                    <p style="font-size:1rem; color: var(--text-light); margin-bottom:10px;">I'm OK now.</p>
+                    <textarea id="sit5" placeholder="Write a sentence in English..."></textarea>
+                    <button class="btn btn-warning" onclick="showSample('sit5')" style="margin-top:10px; font-size:1rem; padding:10px 18px;">
+                        Show example
+                    </button>
+                    <div class="sample-answer" id="sample5">
+                        <strong>I'm getting better.</strong><br>
+                        "I'm OK now. I'm getting better."
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(5)">&#8592; Назад</button>
+                    <button class="btn btn-primary" onclick="showSection(7)">Далее &#8594;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Mini Quiz -->
+    <div class="section" id="section7">
+        <div class="section-header">
+            <div class="section-number green">7</div>
+            <div class="section-title">Mini Quiz</div>
+            <button class="accordion-toggle" onclick="toggleAccordion(this)">&#9660;</button>
+        </div>
+        <div class="accordion-content open">
+            <div class="section-body">
+                <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-light);">
+                    Test your knowledge! Choose the correct answer.
+                </p>
+
+                <div class="mini-quiz">
+                    <div class="quiz-question" id="quizQ1">
+                        <p class="q-text">1. She ___ a book right now.</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ1', 'B')">A. reads</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ1', 'B')">B. is reading</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ1', 'B')">C. read</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="quizQ2">
+                        <p class="q-text">2. They ___ to the cinema this evening.</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ2', 'B')">A. go</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ2', 'B')">B. are going</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ2', 'B')">C. is going</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="quizQ3">
+                        <p class="q-text">3. ___ you ___ for the bus?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ3', 'C')">A. Do / wait</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ3', 'C')">B. Is / waiting</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ3', 'C')">C. Are / waiting</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="quizQ4">
+                        <p class="q-text">4. He ___ his new shoes. (negative)</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ4', 'B')">A. isn't wear</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ4', 'B')">B. isn't wearing</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ4', 'B')">C. don't wearing</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="quizQ5">
+                        <p class="q-text">5. The weather ___ warmer these days.</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ5', 'A')">A. is getting</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ5', 'A')">B. get</div>
+                            <div class="quiz-option" onclick="selectQuiz(this, 'quizQ5', 'A')">C. are getting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="checkQuiz()" style="margin-top: 20px;">
+                    Check quiz
+                </button>
+                <button class="btn btn-outline" onclick="resetQuiz()" style="margin-left: 8px;">
+                    Reset
+                </button>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection(6)">&#8592; Назад</button>
+                    <button class="btn btn-success" onclick="showResults()">Results</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Results -->
+    <div class="section" id="section8">
+        <div class="section-header">
+            <div class="section-number yellow">&#127942;</div>
+            <div class="section-title">Your Results</div>
+        </div>
+        <div class="section-body">
+            <div class="score-display">
+                <div class="score-circle">
+                    <span class="score-text" id="scoreText">0</span>
+                </div>
+                <div class="score-label" id="scoreLabel">Complete the exercises to get your score!</div>
+                <div class="score-message" id="scoreMessage">No data yet</div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <h3 style="font-weight: 900; margin-bottom: 16px; font-size: 1.3rem;">Details:</h3>
+                <div id="resultsDetail"></div>
+            </div>
+
+            <button class="btn btn-primary" onclick="resetAll()" style="margin-top: 25px;">
+                Restart lesson
+            </button>
+        </div>
+    </div>
+
+    <!-- Completion Badge -->
+    <div class="completion-badge" id="completionBadge">
+        <img src="https://image.qwenlm.ai/public_source/f7262934-1378-44db-aa9d-e709332a3b3c/1514ff899-8010-4971-9cb0-46d2d5e40b62.png" alt="Completed">
+        <h2>Congratulations!</h2>
+        <p>You did a great job with the Present Continuous lesson!</p>
+    </div>
+
+</div>
+
+<!-- Confetti -->
+<div class="confetti" id="confetti"></div>
+
+<script>
+    let scores = {
+        practiceA: 0,
+        practiceB: 0,
+        practiceATotal: 4,
+        practiceBTotal: 9,
+        quiz: 0,
+        quizTotal: 5
+    };
+
+    let currentSection = 1;
+    let totalSections = 8;
+
+    const quizAnswers = {
+        quizQ1: 'B',
+        quizQ2: 'B',
+        quizQ3: 'C',
+        quizQ4: 'B',
+        quizQ5: 'A'
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        showSection(1);
+        animateSections();
+    });
+
+    function animateSections() {
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+    }
+
+    function showSection(num) {
+        currentSection = num;
+        const section = document.getElementById('section' + num);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            section.classList.add('visible');
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const progress = Math.round((currentSection / totalSections) * 100);
+        document.getElementById('progressBar').style.width = progress + '%';
+        document.getElementById('progressText').textContent = 'Прогресс: ' + progress + '%';
+    }
+
+    function toggleAccordion(btn) {
+        const content = btn.parentElement.nextElementSibling;
+        content.classList.toggle('open');
+        btn.classList.toggle('open');
+    }
+
+    function checkPracticeA() {
+        let correct = 0;
+        const answers = {
+            practiceA1: 'They are playing basketball.',
+            practiceA2: 'He is taking a photo.',
+            practiceA3: 'He is painting a picture.',
+            practiceA4: 'They are carrying a parcel.'
+        };
+
+        const altAnswers = {
+            practiceA1: ['they are playing basketball', 'theyre playing basketball', "they're playing basketball"],
+            practiceA2: ['he is taking a photo', 'hes taking a photo', "he's taking a photo", 'he is taking a picture'],
+            practiceA3: ['he is painting a picture', 'hes painting a picture', "he's painting a picture"],
+            practiceA4: ['they are carrying a parcel', 'theyre carrying a parcel', "they're carrying a parcel"]
+        };
+
+        for (let i = 1; i <= 4; i++) {
+            const input = document.getElementById('practiceA' + i);
+            const feedback = document.getElementById('feedbackA' + i);
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = answers['practiceA' + i];
+            const altAnswer = altAnswers['practiceA' + i];
+
+            if (userAnswer === correctAnswer.toLowerCase() || altAnswer.some(a => userAnswer === a)) {
+                input.classList.add('correct');
+                input.classList.remove('incorrect');
+                feedback.className = 'feedback show correct';
+                feedback.textContent = 'Correct! ' + correctAnswer;
+                correct++;
+            } else {
+                input.classList.add('incorrect');
+                input.classList.remove('correct');
+                feedback.className = 'feedback show incorrect';
+                feedback.textContent = 'Try again! Correct answer: ' + correctAnswer;
+            }
+        }
+
+        scores.practiceA = correct;
+        updateProgress();
+    }
+
+    function resetPracticeA() {
+        for (let i = 1; i <= 4; i++) {
+            const input = document.getElementById('practiceA' + i);
+            const feedback = document.getElementById('feedbackA' + i);
+            input.value = '';
+            input.classList.remove('correct', 'incorrect');
+            feedback.className = 'feedback';
+            feedback.textContent = '';
+        }
+        scores.practiceA = 0;
+    }
+
+    function checkPracticeB() {
+        let correct = 0;
+        const convAnswers = {
+            conv1: 'are you doing',
+            conv2: "I'm writing",
+            conv3: 'are trying',
+            conv4: 'are you finding',
+            conv5: 'is helping',
+            conv6: "We're getting",
+            conv7: "We're not spending",
+            conv8: "It's not taking",
+            conv9: 'are you waiting',
+            conv10: "I'm correcting"
+        };
+
+        const altConvAnswers = {
+            conv1: ['are you doing'],
+            conv2: ["i'm writing", "i am writing"],
+            conv3: ['are trying'],
+            conv4: ['are you finding'],
+            conv5: ['is helping'],
+            conv6: ["we're getting", "we are getting"],
+            conv7: ["we're not spending", "we are not spending"],
+            conv8: ["it's not taking", "it is not taking"],
+            conv9: ['are you waiting'],
+            conv10: ["i'm correcting", "i am correcting"]
+        };
+
+        for (let i = 1; i <= 10; i++) {
+            const input = document.getElementById('conv' + i);
+            if (!input) continue;
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = convAnswers['conv' + i];
+            const altAnswer = altConvAnswers['conv' + i];
+
+            if (userAnswer === correctAnswer.toLowerCase() || altAnswer.some(a => userAnswer === a)) {
+                input.classList.add('correct');
+                input.classList.remove('incorrect');
+                correct++;
+            } else {
+                input.classList.add('incorrect');
+                input.classList.remove('correct');
+            }
+        }
+
+        scores.practiceB = correct;
+        updateProgress();
+
+        if (correct === 9) {
+            showConfetti();
+        }
+    }
+
+    function resetPracticeB() {
+        for (let i = 1; i <= 10; i++) {
+            const input = document.getElementById('conv' + i);
+            if (input) {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            }
+        }
+        scores.practiceB = 0;
+    }
+
+    function showSample(id) {
+        const num = id.replace('sit', '');
+        const sample = document.getElementById('sample' + num);
+        sample.classList.toggle('show');
+    }
+
+    function selectQuiz(element, questionId, correctAnswer) {
+        const question = document.getElementById(questionId);
+        const options = question.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function checkQuiz() {
+        let correct = 0;
+        const questionIds = ['quizQ1', 'quizQ2', 'quizQ3', 'quizQ4', 'quizQ5'];
+
+        questionIds.forEach(qId => {
+            const question = document.getElementById(qId);
+            const options = question.querySelectorAll('.quiz-option');
+            const selectedIndex = Array.from(options).findIndex(opt => opt.classList.contains('selected'));
+
+            if (selectedIndex >= 0) {
+                const selectedOption = options[selectedIndex];
+                const correctIndex = quizAnswers[qId] === 'A' ? 0 : quizAnswers[qId] === 'B' ? 1 : 2;
+
+                if (selectedIndex === correctIndex) {
+                    selectedOption.classList.add('correct-answer');
+                    selectedOption.classList.remove('wrong-answer');
+                    correct++;
+                } else {
+                    selectedOption.classList.add('wrong-answer');
+                    selectedOption.classList.remove('correct-answer');
+                    options[correctIndex].classList.add('correct-answer');
+                }
+            } else {
+                const correctIndex = quizAnswers[qId] === 'A' ? 0 : quizAnswers[qId] === 'B' ? 1 : 2;
+                options[correctIndex].classList.add('correct-answer');
+            }
+        });
+
+        scores.quiz = correct;
+        updateProgress();
+    }
+
+    function resetQuiz() {
+        const questionIds = ['quizQ1', 'quizQ2', 'quizQ3', 'quizQ4', 'quizQ5'];
+        questionIds.forEach(qId => {
+            const question = document.getElementById(qId);
+            const options = question.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct-answer', 'wrong-answer');
+            });
+        });
+        scores.quiz = 0;
+    }
+
+    function showResults() {
+        showSection(8);
+
+        const totalCorrect = scores.practiceA + scores.practiceB + scores.quiz;
+        const totalPossible = scores.practiceATotal + scores.practiceBTotal + scores.quizTotal;
+        const percentage = Math.round((totalCorrect / totalPossible) * 100);
+
+        document.getElementById('scoreText').textContent = percentage + '%';
+
+        let message = '';
+        let label = '';
+        if (percentage >= 90) {
+            message = 'Excellent! You are a Present Continuous master!';
+            label = 'Outstanding!';
+        } else if (percentage >= 70) {
+            message = 'Good work! You understand Present Continuous well!';
+            label = 'Good job!';
+        } else if (percentage >= 50) {
+            message = 'Not bad! Review the material and try again.';
+            label = 'Can be better!';
+        } else {
+            message = 'You need more practice. Read the theory again and try once more!';
+            label = 'Keep trying!';
+        }
+
+        document.getElementById('scoreMessage').textContent = message;
+        document.getElementById('scoreLabel').textContent = label;
+
+        document.getElementById('resultsDetail').innerHTML = `
+            <div style="background: white; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 800; font-size: 1.1rem;">Practice A (pictures)</span>
+                    <span style="font-weight: 900; color: ${scores.practiceA >= 3 ? 'var(--success)' : 'var(--error)'}; font-size: 1.1rem;">${scores.practiceA}/${scores.practiceATotal}</span>
+                </div>
+                <div style="background: #E2E8F0; border-radius: 12px; height: 10px; margin-top: 10px; overflow: hidden;">
+                    <div style="background: ${scores.practiceA >= 3 ? 'var(--success)' : 'var(--warning)'}; height: 100%; width: ${(scores.practiceA/scores.practiceATotal)*100}%; border-radius: 12px; transition: width 0.5s ease;"></div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 800; font-size: 1.1rem;">Practice B (conversation)</span>
+                    <span style="font-weight: 900; color: ${scores.practiceB >= 7 ? 'var(--success)' : 'var(--error)'}; font-size: 1.1rem;">${scores.practiceB}/${scores.practiceBTotal}</span>
+                </div>
+                <div style="background: #E2E8F0; border-radius: 12px; height: 10px; margin-top: 10px; overflow: hidden;">
+                    <div style="background: ${scores.practiceB >= 7 ? 'var(--success)' : 'var(--warning)'}; height: 100%; width: ${(scores.practiceB/scores.practiceBTotal)*100}%; border-radius: 12px; transition: width 0.5s ease;"></div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 800; font-size: 1.1rem;">Mini Quiz</span>
+                    <span style="font-weight: 900; color: ${scores.quiz >= 4 ? 'var(--success)' : 'var(--error)'}; font-size: 1.1rem;">${scores.quiz}/${scores.quizTotal}</span>
+                </div>
+                <div style="background: #E2E8F0; border-radius: 12px; height: 10px; margin-top: 10px; overflow: hidden;">
+                    <div style="background: ${scores.quiz >= 4 ? 'var(--success)' : 'var(--warning)'}; height: 100%; width: ${(scores.quiz/scores.quizTotal)*100}%; border-radius: 12px; transition: width 0.5s ease;"></div>
+                </div>
+            </div>
+            <div style="background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 800; font-size: 1.1rem;">Situations (Practice C)</span>
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.1rem;">Free answers</span>
+                </div>
+                <p style="font-size: 1rem; color: var(--text-light); margin-top: 6px;">Click "Show example" to check your answers</p>
+            </div>
+        `;
+
+        if (percentage >= 70) {
+            document.getElementById('completionBadge').classList.add('show');
+            showConfetti();
+        }
+    }
+
+    function resetAll() {
+        resetPracticeA();
+        resetPracticeB();
+        resetQuiz();
+        scores.practiceA = 0;
+        scores.practiceB = 0;
+        scores.quiz = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const textarea = document.getElementById('sit' + i);
+            if (textarea) textarea.value = '';
+            const sample = document.getElementById('sample' + i);
+            if (sample) sample.classList.remove('show');
+        }
+
+        document.getElementById('completionBadge').classList.remove('show');
+        showSection(1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showConfetti() {
+        const confettiContainer = document.getElementById('confetti');
+        confettiContainer.classList.add('show');
+        confettiContainer.innerHTML = '';
+
+        const colors = ['#6C63FF', '#FF6B6B', '#4ECDC4', '#FFE66D', '#51CF66', '#FF9800', '#E91E63'];
+
+        for (let i = 0; i < 60; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = Math.random() * 100 + '%';
+            piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.animationDelay = Math.random() * 2 + 's';
+            piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            piece.style.width = (Math.random() * 8 + 6) + 'px';
+            piece.style.height = (Math.random() * 8 + 6) + 'px';
+            piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            confettiContainer.appendChild(piece);
+        }
+
+        setTimeout(() => {
+            confettiContainer.classList.remove('show');
+        }, 4000);
+    }
+
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('visible');
+    });
+</script>
+
+</body>
+</html>
+
